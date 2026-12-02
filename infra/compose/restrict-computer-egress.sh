@@ -153,7 +153,7 @@ chain_has_prefix() {
   local line
   while IFS= read -r line; do
     [[ "$line" == "-A $chain "* ]] || continue
-    current+=("${line#-A $chain }")
+    current+=("${line#-A "$chain" }")
   done < <("$cmd" -S "$chain" 2>/dev/null || true)
   ((${#current[@]} >= ${#wanted[@]})) || return 1
   local i
